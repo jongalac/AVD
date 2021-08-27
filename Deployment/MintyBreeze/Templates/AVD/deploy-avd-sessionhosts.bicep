@@ -158,7 +158,7 @@ resource nic 'Microsoft.Network/networkInterfaces@2018-11-01' = [for i in range(
 }]
 
 resource vm 'Microsoft.Compute/virtualMachines@2018-10-01' = [for i in range(0, rdshNumberOfInstances): {
-  name: concat('${rdshPrefix}, ${(i + vmInitialNumber)}-')
+  name: concat('${rdshPrefix}${(i + vmInitialNumber)}')
   location: location
   tags: virtualMachineTags
   identity: {
